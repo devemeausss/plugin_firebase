@@ -170,12 +170,28 @@ class MyPluginNotification {
     );
   }
 
+  static Future<String?> _iosFcmToken() async {
+    if (!Platform.isIOS) {
+      return _messaging.getToken();
+    }
+    for (int attempt = 0; attempt < 20; attempt++) {
+      try {
+        final String? apnsToken = await _messaging.getAPNSToken();
+        if (apnsToken != null && apnsToken.isNotEmpty) {
+          return _messaging.getToken();
+        }
+      } catch (_) {}
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    }
+    return null;
+  }
+
   static Future<Map<String, dynamic>> getInfoToRequest({
     String? currentFCMToken,
     String? currentIMEI,
   }) async {
     String? token = currentFCMToken;
-    token ??= await _messaging.getToken();
+    token ??= await _iosFcmToken();
 
     String meId = await MyPluginFirebase.getMeIdDevice(currentIMEI);
     Map<String, dynamic> body = {
