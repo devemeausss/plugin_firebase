@@ -178,7 +178,7 @@ class MyPluginNotification {
       try {
         final String? apnsToken = await _messaging.getAPNSToken();
         if (apnsToken != null && apnsToken.isNotEmpty) {
-          return _messaging.getToken();
+          return await _messaging.getToken();
         }
       } catch (_) {}
       await Future<void>.delayed(const Duration(milliseconds: 500));
