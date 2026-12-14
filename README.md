@@ -17,7 +17,7 @@ dependencies:
 
 ## Flutter SDK
 
-- Version: v3.38.7
+- Version: >= 3.41.0 (required for the iOS Swift package and `FlutterFramework`)
 
 ## How to use
 
